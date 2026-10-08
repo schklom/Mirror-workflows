@@ -1,6 +1,10 @@
 package user
 
-import "fmd-server/metrics"
+import (
+	"fmd-server/constants"
+	"fmd-server/metrics"
+	"fmt"
+)
 
 func initializeUserMetrics(db *FMDDB) {
 	var userCount int64
@@ -28,4 +32,17 @@ func initializeUserMetrics(db *FMDDB) {
 	var pendingMessageCount int64
 	db.DB.Model(&Message{}).Count(&pendingMessageCount)
 	metrics.PendingMessages.Set(float64(pendingMessageCount))
+
+	for _, protoVersion := range constants.CryptoProtoVersions {
+		var accountProtoCount int64
+		db.DB.Model(&FMDUser{}).Where("crypto_proto_version = ?", protoVersion).Count(&accountProtoCount)
+		metrics.AccountProto.WithLabelValues(fmt.Sprint(protoVersion)).Set(float64(accountProtoCount))
+	}
+}
+
+func updateAccountProtoMetric(old, new uint16) {
+	if old != new {
+		metrics.AccountProto.WithLabelValues(fmt.Sprint(old)).Dec()
+		metrics.AccountProto.WithLabelValues(fmt.Sprint(new)).Inc()
+	}
 }

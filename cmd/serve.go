@@ -31,7 +31,10 @@ var (
 		Run: func(cmd *cobra.Command, args []string) {
 			setupLogging(jsonLog)
 			shutdown := catchSignalShutdown()
+
 			conf.ReadConfigFile(&config, configPath)
+			conf.ValidateConfigContent(&config)
+
 			backend.RunServer(&config)
 
 			sig := <-shutdown

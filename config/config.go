@@ -1,6 +1,7 @@
 package config
 
 import (
+	"fmt"
 	"net/url"
 	"os"
 	"strings"
@@ -38,6 +39,12 @@ const CONF_METRICS_ADDR_PORT = "MetricsAddrPort"
 
 const DEF_TILE_SERVER_URL = "https://tile.openstreetmap.org/{z}/{x}/{y}.png"
 
+const DEF_MAX_LOC = 500
+const DEF_MAX_PIC = 10
+
+const MAX_SUPPORTED_MAX_LOC = 4000
+const MAX_SUPPORTED_MAX_PIC = 100
+
 // Set the default values for all config fields.
 //
 // See the descriptions in config.example.yml,
@@ -52,8 +59,8 @@ func setDefaults(config *viper.Viper) {
 	config.SetDefault(CONF_PORT_SECURE, "8443")
 	config.SetDefault(CONF_PORT_INSECURE, "8080")
 
-	config.SetDefault(CONF_MAX_SAVED_LOC, 500)
-	config.SetDefault(CONF_MAX_SAVED_PIC, 10)
+	config.SetDefault(CONF_MAX_SAVED_LOC, DEF_MAX_LOC)
+	config.SetDefault(CONF_MAX_SAVED_PIC, DEF_MAX_PIC)
 
 	config.SetDefault(CONF_REGISTRATION_TOKEN, "")
 
@@ -160,6 +167,23 @@ func mergeUserConfigFile(config *viper.Viper) {
 	// Merge the local settings into the global config.
 	// Local settings override global settings!
 	config.MergeConfigMap(local.AllSettings())
+}
+
+func ValidateConfigContent(config *viper.Viper) {
+	maxLoc := config.GetInt(CONF_MAX_SAVED_LOC)
+	if maxLoc >= MAX_SUPPORTED_MAX_LOC {
+		log.Warn().Msg(fmt.Sprintf("config: %s=%d is too large! recommended=%d, max_supported=%d", CONF_MAX_SAVED_LOC, maxLoc, DEF_MAX_LOC, MAX_SUPPORTED_MAX_LOC))
+	}
+
+	maxPic := config.GetInt(CONF_MAX_SAVED_PIC)
+	if maxPic >= MAX_SUPPORTED_MAX_PIC {
+		log.Warn().Msg(fmt.Sprintf("config: %s=%d is too large! recommended=%d, max_supported=%d", CONF_MAX_SAVED_PIC, maxPic, DEF_MAX_PIC, MAX_SUPPORTED_MAX_PIC))
+	}
+
+	// Removed in https://gitlab.com/fmd-foss/fmd-server/-/merge_requests/256
+	if config.GetInt("UserIdLength") != 0 {
+		log.Warn().Msg("config: UserIdLength has no effect since 0.17.0 and can be removed")
+	}
 }
 
 // Validate the tile server URL.

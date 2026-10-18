@@ -26,11 +26,12 @@ export const Header = ({ onSettingsClick, onAccountInfoClick }: HeaderProps) => 
         <img src="./icon.svg" alt="FMD" width="24" height="24" className="text-fmd-green" />
         <h1 className="text-lg font-bold text-gray-900 dark:text-white">FMD Server</h1>
       </Link>
+
       {userData && (
         <div className="flex items-center gap-2">
           <Button
             variant="ghost"
-            size="icon-sm"
+            size="icon-lg"
             onClick={onSettingsClick}
             title={t('settings')}
             className="rounded-lg"
@@ -40,10 +41,8 @@ export const Header = ({ onSettingsClick, onAccountInfoClick }: HeaderProps) => 
 
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <Button variant="ghost" size="sm" className="gap-2">
-                <div className="text-right">
-                  <div className="text font-semibold">{userData.fmdId}</div>
-                </div>
+              <Button variant="ghost" size="lg" className="gap-4">
+                <p className="text font-semibold">{userData.fmdId}</p>
                 <ChevronDown className="h-4 w-4" />
               </Button>
             </DropdownMenuTrigger>
@@ -54,6 +53,7 @@ export const Header = ({ onSettingsClick, onAccountInfoClick }: HeaderProps) => 
               </DropdownMenuItem>
 
               <DropdownMenuItem
+                className="min-h-10"
                 onClick={() => {
                   void apiService().logout();
                   void logout();

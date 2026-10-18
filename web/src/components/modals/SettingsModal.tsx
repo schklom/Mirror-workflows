@@ -5,6 +5,7 @@ import { Download, ExternalLink, ImageMinus, MapPinMinus, Shield, Trash2 } from 
 import { ThemeToggle } from '@/components/ThemeToggle';
 import { toast } from 'sonner';
 import { apiService } from '@/lib/apiService';
+import { exportData } from '@/lib/exportData';
 import { useStore, logout, type UnitSystem } from '@/lib/store';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
@@ -30,63 +31,7 @@ export const SettingsModal = ({ isOpen, onClose }: SettingsModalProps) => {
   const [showExportLoading, setShowExportLoading] = useState(false);
 
   const handleExport = async () => {
-    if (!userData) {
-      toast.error('Not logged in');
-      return;
-    }
-
-    setShowExportLoading(true);
-
-    try {
-      const [locations, pictures, pushUrl] = await Promise.all([
-        apiService().getLocations(),
-        apiService().getPictures(),
-        apiService().getPushUrl(),
-      ]);
-
-      let locationsCSV =
-        'Date,Provider,Battery,Latitude,Longitude,Accuracy,Altitude,Speed,Bearing\n';
-
-      for (const locItem of locations) {
-        const loc = locItem.item;
-        const date = new Date(loc.time).toISOString();
-        const accuracy = loc.accuracy || '';
-        const altitude = loc.altitude || '';
-        const speed = loc.speed || '';
-        const bearing = loc.bearing || '';
-        locationsCSV += `${date},${loc.provider},${loc.bat},${loc.lat},${loc.lon},${accuracy},${altitude},${speed},${bearing}\n`;
-      }
-
-      const generalInfo = {
-        fmdId: userData.fmdId,
-        pushUrl: pushUrl,
-      };
-
-      const JSZip = (await import('jszip')).default; // lazy-load
-      const zip = new JSZip();
-      zip.file('info.json', JSON.stringify(generalInfo));
-      zip.file('locations.csv', locationsCSV);
-
-      const picturesFolder = zip.folder('pictures');
-      if (picturesFolder) {
-        for (let i = 0; i < pictures.length; i++) {
-          picturesFolder.file(`${i}.png`, pictures[i].item, { base64: true });
-        }
-      }
-
-      const content = await zip.generateAsync({ type: 'blob' });
-
-      const url = URL.createObjectURL(content);
-      const link = document.createElement('a');
-      link.href = url;
-      link.download = `fmd-export-${new Date().toISOString().split('T')[0]}.zip`;
-      link.click();
-      URL.revokeObjectURL(url);
-    } catch (error) {
-      toast.error(error instanceof Error ? error.message : 'Export failed');
-    }
-
-    setShowExportLoading(false);
+    void exportData(userData, setShowExportLoading);
   };
 
   return (

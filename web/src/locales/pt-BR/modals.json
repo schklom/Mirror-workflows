@@ -20,7 +20,9 @@
   "pictures": {
     "title": "Fotos",
     "empty": "Não há fotos disponíveis",
-    "of": "de"
+    "of": "de",
+    "delete": "Apagar imagem",
+    "delete_success": "Imagem foi apagada"
   },
   "webcrypto_warning": {
     "title": "API de criptografia na web não está disponível",

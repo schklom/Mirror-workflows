@@ -2,6 +2,7 @@ import { ExternalLink, HandCoins, Shield } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 
+import fdroidBadge from '@/assets/fdroid-badge.png';
 import { SettingsEntry } from './SettingsEntry';
 import { Button } from '../ui/button';
 
@@ -64,7 +65,7 @@ export const AboutSettings = () => {
           rel="noopener noreferrer"
           className="inline-block"
         >
-          <img src="../../fdroid-badge.png" alt="Get it on F-Droid" className="h-16 w-auto" />
+          <img src={fdroidBadge} alt="Get it on F-Droid" className="h-16 w-auto" />
         </a>
       </SettingsEntry>
     </div>

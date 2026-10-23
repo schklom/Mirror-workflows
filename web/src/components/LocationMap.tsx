@@ -4,6 +4,7 @@ import type * as LeafletType from 'leaflet';
 import { FullScreen } from 'leaflet.fullscreen';
 import { useStore } from '@/lib/store';
 import { convertDistance, convertSpeed } from '@/utils/units';
+import { formatDateTime } from '@/utils/date';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { Spinner } from '@/components/ui/spinner';
 
@@ -221,7 +222,7 @@ export const LocationMap = () => {
         .bindPopup(
           `
         <div style="min-width: 5rem;">
-          <strong>${t('time')}:</strong> ${new Date(loc.date).toLocaleString()}<br/>
+          <strong>${t('time')}:</strong> ${formatDateTime(loc.date)}<br/>
           <strong>${t('battery')}:</strong> ${loc.bat}%<br/>
           <strong>${t('provider')}:</strong> ${formatProvider(loc.provider)}<br/>
           ${loc.accuracy ? `<strong>${t('accuracy')}:</strong> ${convertDistance(loc.accuracy, units)}<br/>` : ''}

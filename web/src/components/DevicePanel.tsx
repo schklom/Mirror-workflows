@@ -1,6 +1,7 @@
 import { apiService } from '@/lib/apiService';
 import { ApiV2Service } from '@/lib/apiv2';
 import { useStore } from '@/lib/store';
+import { formatDateTime } from '@/utils/date';
 import { toast } from 'sonner';
 import { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -365,7 +366,7 @@ export const DevicePanel = ({ onLocateCommand, onViewPhotos }: DevicePanelProps)
                   {tDashboard('location.recorded_at')}
                 </div>
                 <div className="text-sm font-medium text-gray-900 dark:text-white">
-                  {new Date(currentLocation.date).toLocaleString()}
+                  {formatDateTime(currentLocation.date)}
                 </div>
               </div>
 

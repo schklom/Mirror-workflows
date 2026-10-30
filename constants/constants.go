@@ -1,6 +1,6 @@
 package constants
 
-const VERSION = "0.17.0"
+const VERSION = "0.17.1"
 
 const (
 	CryptoProtoV1 uint16 = 1

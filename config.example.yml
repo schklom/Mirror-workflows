@@ -48,3 +48,6 @@ TileServerUrl: "" # https://tile.openstreetmap.org/{z}/{x}/{y}.png
 
 # Address and port to run Prometheus metrics exporter on.
 MetricsAddrPort: "[::1]:9100"
+
+# Minimum level of messages to log (debug, info, warn, error, fatal, panic, disabled)
+LogLevel: "info"

@@ -1,4 +1,5 @@
 {
   "account_not_found": "A conta não foi encontrada. Cadastre uma conta pelo app do FMD Android.",
-  "login_failed": "A autenticação falhou"
+  "login_failed": "A autenticação falhou",
+  "delete_failed": "Falha ao apagar"
 }

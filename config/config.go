@@ -6,6 +6,7 @@ import (
 	"os"
 	"strings"
 
+	"github.com/rs/zerolog"
 	"github.com/rs/zerolog/log"
 	"github.com/spf13/viper"
 )
@@ -34,6 +35,8 @@ const CONF_REMOTE_IP_HEADER = "RemoteIpHeader"
 const CONF_TILE_SERVER_URL = "TileServerUrl"
 
 const CONF_METRICS_ADDR_PORT = "MetricsAddrPort"
+
+const CONF_LOG_LEVEL = "LogLevel"
 
 // Default values
 
@@ -72,6 +75,8 @@ func setDefaults(config *viper.Viper) {
 	config.SetDefault(CONF_TILE_SERVER_URL, DEF_TILE_SERVER_URL)
 
 	config.SetDefault(CONF_METRICS_ADDR_PORT, "[::1]:9100")
+
+	config.SetDefault(CONF_LOG_LEVEL, "info")
 }
 
 // Initialise a config struct with all default values.
@@ -221,4 +226,14 @@ func ValidateTileServerUrl(raw string) (string, string) {
 	origin := u.Scheme + "://" + u.Host
 
 	return raw, origin
+}
+
+func GetLogLevel(config *viper.Viper) zerolog.Level {
+	levelStr := config.GetString(CONF_LOG_LEVEL)
+	level, err := zerolog.ParseLevel(levelStr)
+	if err != nil {
+		log.Error().Str("string", levelStr).Msg("failed to parse log level")
+		return zerolog.InfoLevel
+	}
+	return level
 }

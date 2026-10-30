@@ -15,6 +15,7 @@ import (
 
 // Metrics that we expose
 var (
+	// Authentication
 	ActiveSessions = promauto.NewGauge(prometheus.GaugeOpts{
 		Name: "fmd_active_sessions",
 		Help: "Number of active sessions",
@@ -24,6 +25,7 @@ var (
 		Help: "Number of accounts with recently failed logins",
 	})
 
+	// Basic numbers
 	Accounts = promauto.NewGauge(prometheus.GaugeOpts{
 		Name: "fmd_accounts",
 		Help: "Number of registered accounts",
@@ -37,6 +39,7 @@ var (
 		Help: "Number of stored pictures",
 	})
 
+	// Temporary numbers
 	PendingCommands = promauto.NewGauge(prometheus.GaugeOpts{
 		Name: "fmd_pending_commands",
 		Help: "Number of pending commands",
@@ -46,6 +49,11 @@ var (
 		Help: "Number of pending server messages",
 	})
 
+	// Account metadata
+	AccountProto = promauto.NewGaugeVec(prometheus.GaugeOpts{
+		Name: "fmd_account_proto",
+		Help: "Number of accounts using a given protocol version",
+	}, []string{"proto_version"})
 	PushServers = promauto.NewGaugeVec(prometheus.GaugeOpts{
 		Name: "fmd_push_server",
 		Help: "Number of used push servers",

@@ -96,12 +96,15 @@ func (u *UserRepository) CreateNewUser(
 
 	u.UB.Create(&newUser)
 	metrics.Accounts.Inc()
+	metrics.AccountProto.WithLabelValues(fmt.Sprint(protoVersion)).Inc()
 
 	return username, nil
 }
 
 func (u *UserRepository) UpdateUserPassword(user *FMDUser, privKey string, innerSalt string, innerPwHash string) {
 	log.Info().Str("user", user.Username).Msg("changing password for user (v1)")
+
+	updateAccountProtoMetric(user.CryptoProtoVersion, constants.CryptoProtoV1)
 
 	user.setPasswordData(innerSalt, innerPwHash)
 	// No client should downgrade from protoV2 to ProtoV1. But set it just in case.
@@ -115,6 +118,8 @@ func (u *UserRepository) UpdateUserPassword(user *FMDUser, privKey string, inner
 
 func (u *UserRepository) UpdateUserPasswordV2(user *FMDUser, encMasterKey string, innerSalt string, innerPwHash string) {
 	log.Info().Str("user", user.Username).Msg("changing password for user (v2)")
+
+	updateAccountProtoMetric(user.CryptoProtoVersion, constants.CryptoProtoV2)
 
 	user.setPasswordData(innerSalt, innerPwHash)
 	// This function is also called by clients migrating from protoV1 to ProtoV2

@@ -29,9 +29,16 @@ var (
 		Use:   "serve",
 		Short: "Run the server",
 		Run: func(cmd *cobra.Command, args []string) {
+			// Set up basic logging, so that parsing the config file can log messages
 			setupLogging(jsonLog)
-			shutdown := catchSignalShutdown()
+
 			conf.ReadConfigFile(&config, configPath)
+
+			// The log level is taken from the config, so we can only set it after parsing the config
+			level := conf.GetLogLevel(&config)
+			zerolog.SetGlobalLevel(level)
+
+			shutdown := catchSignalShutdown()
 			backend.RunServer(&config)
 
 			sig := <-shutdown

@@ -26,8 +26,6 @@ var listUsersCmd = &cobra.Command{
 	Short: "List users registered on the server",
 	Long:  "List users registered on the server.\nThis is useful to e.g. find users who have not logged in for a long time.",
 	Run: func(cmd *cobra.Command, args []string) {
-		setupLogging()
-		conf.ReadConfigFile(&config, configPath)
 		runQuery()
 	},
 }

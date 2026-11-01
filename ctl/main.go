@@ -23,6 +23,11 @@ var (
 var rootCmd = &cobra.Command{
 	Use:   "fmd-server-ctl",
 	Short: "Admin CLI for FMD Server",
+	// shared setup inherited by all subcommands
+	PersistentPreRun: func(cmd *cobra.Command, args []string) {
+		setupLogging()
+		conf.ReadConfigFile(&config, configPath)
+	},
 	// Run: func(cmd *cobra.Command, args []string) {},
 }
 

@@ -82,10 +82,10 @@ func runQuery() {
 
 func printSpaceSeparatedList(max int, users []user.FMDUser) {
 	for i := range max {
-		print(users[i].Username)
-		print(" ")
+		fmt.Print(users[i].Username)
+		fmt.Print(" ")
 	}
-	println()
+	fmt.Println()
 }
 
 func printTable(max int, users []user.FMDUser) {

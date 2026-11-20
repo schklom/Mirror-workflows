@@ -1,4 +1,12 @@
 {
+  "title": "Account information",
+  "description": "Basic information about your account.",
+  "username": "Username",
+  "username_description": "Every account should be linked to exactly one device. Create one account per device.",
+  "password": "Password",
+  "password_description": "You can change your password in the FMD Android app.",
   "push_url": "Push URL",
-  "key_fingerprint": "Key fingerprint"
+  "push_url_description": "When you submit a command, FMD Server contacts this push server to wake up the FMD Android app.",
+  "key_fingerprint": "Key fingerprint",
+  "key_fingerprint_description": "The master key protects your data from the server administrator. Its fingerprint should match the value shown in FMD Android."
 }

@@ -8,7 +8,8 @@
     "no_data": "Non ci sono ancora dati sulla posizione. Invia un comando di localizzazione utilizzando i pulsanti qui sotto!",
     "older": "Precedente",
     "newer": "Successiva",
-    "no_push_url": "Non è stato configurato alcun URL di notifica push. Il dispositivo non riceverà comandi finché non avrai configurato le notifiche push nell'app Android."
+    "no_push_url": "Non è stato configurato alcun URL di notifica push. Il dispositivo non riceverà comandi finché non avrai configurato le notifiche push nell'app Android.",
+    "delete_success": "Posizione eliminata"
   },
   "command_failed": "Comando fallito!",
   "time": "Data",

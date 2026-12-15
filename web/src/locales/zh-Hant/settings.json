@@ -9,7 +9,7 @@
   "units": "單位",
   "units_metric": "公制",
   "units_imperial": "英制",
-  "account": "帳號",
+  "account": "帳號 & 資料",
   "export_data": "匯出資料",
   "export_data_loading_message": "正在下載資料。若您有較多照片，可能需要一些時間。",
   "delete_account": "刪除帳號",
@@ -26,5 +26,17 @@
     "sl": "斯洛維尼亞語",
     "zh-Hant": "中文（繁體）"
   },
-  "about_text": "此伺服器用於與 FMD Android 應用程式通訊，以定位並控制您的裝置。"
+  "about_text": "此伺服器用於與 FMD Android 應用程式通訊，以定位並控制您的裝置。",
+  "delete_locations": {
+    "button": "刪除位置",
+    "title": "刪除所有位置？",
+    "description": "所有位置將永久從伺服器上刪除。 這無法反悔。",
+    "success": "位置已成功刪除。"
+  },
+  "delete_pictures": {
+    "button": "刪除照片",
+    "title": "刪除所有照片？",
+    "description": "所有照片將永久從伺服器上刪除。 這無法反悔。",
+    "success": "照片已成功刪除。"
+  }
 }

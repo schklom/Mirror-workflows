@@ -1,22 +1,22 @@
 {
   "locate_all": {
-    "title": "定位：全部來源",
+    "title": "全部",
     "description": "透過所有定位來源取得位置"
   },
   "locate_fused": {
-    "title": "定位：整合來源",
+    "title": "整合來源",
     "description": "透過網路 / GPS 取得位置"
   },
   "locate_gps": {
-    "title": "定位：GPS",
+    "title": "GPS",
     "description": "透過 GPS 取得位置"
   },
   "locate_cell": {
-    "title": "定位：基地台",
+    "title": "基地台",
     "description": "透過周遭基地台（OpenCelliD 與/或 BeaconDB）取得位置"
   },
   "locate_last": {
-    "title": "定位：最後已知位置",
+    "title": "最後已知位置",
     "description": "取得最後已知位置（速度快，但可能是過時的）"
   },
   "ring": {
@@ -60,15 +60,15 @@
     "title": "關閉藍牙"
   },
   "ringer_normal": {
-    "title": "鈴聲模式：一般",
+    "title": "一般",
     "description": "將鈴聲模式設定為一般"
   },
   "ringer_vibrate": {
-    "title": "鈴聲模式：震動",
+    "title": "震動",
     "description": "將鈴聲模式設定為震動"
   },
   "ringer_silent": {
-    "title": "鈴聲模式：靜音",
+    "title": "靜音",
     "description": "將鈴聲模式設定為靜音"
   },
   "dnd_on": {
@@ -98,5 +98,28 @@
     "ringermode_silent": "鈴聲設定為靜音中…",
     "nodisturb_on": "勿擾模式開啟中…",
     "nodisturb_off": "勿擾模式關閉中…"
-  }
+  },
+  "locate_group": {
+    "title": "定位"
+  },
+  "general_group": {
+    "title": "一般"
+  },
+  "camera_group": {
+    "title": "相機"
+  },
+  "location_service_group": {
+    "title": "位置服務",
+    "description": "啟用/停用位置服務"
+  },
+  "bluetooth_group": {
+    "title": "藍牙",
+    "description": "啟用/停用藍牙"
+  },
+  "dnd_group": {
+    "title": "請勿打擾",
+    "description": "啟用/停用請勿打擾"
+  },
+  "enable": "啟用",
+  "disable": "停用"
 }

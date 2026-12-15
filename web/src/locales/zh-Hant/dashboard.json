@@ -8,7 +8,8 @@
     "no_data": "尚無位置資料。請使用下方按鈕傳送定位指令！",
     "older": "較舊",
     "newer": "較新",
-    "no_push_url": "尚未設定推播 URL。在 Android 應用程式設定推播通知前，裝置將無法接收指令。"
+    "no_push_url": "尚未設定推播 URL。在 Android 應用程式設定推播通知前，裝置將無法接收指令。",
+    "delete_success": "位置已刪除"
   },
   "command_failed": "指令執行失敗！",
   "time": "時間",

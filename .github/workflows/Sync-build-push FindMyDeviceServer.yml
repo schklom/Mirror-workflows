@@ -1,11 +1,16 @@
 name: Sync-build-push FindMyDeviceServer
 
 on:
-  # Triggers the workflow on push or pull request events but only for the main branch
+  push:
+    paths: .github/workflows/Sync-build-push FindMyDeviceServer.yml
   schedule:
-    # * is a special character in YAML so you have to quote this string
     - cron:  '0 0 * * *'
   workflow_dispatch:
+
+env:
+  LOCAL_BRANCH: Home-Assistant-Dockerfile
+  UPSTREAM_REPO: https://gitlab.com/Nulide/findmydeviceserver.git
+  UPSTREAM_BRANCH: refs/heads/master
 
 jobs:
   get_commits:
@@ -18,28 +23,28 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
         with:
-          ref: 'FindMyDeviceServer' # branch
+          ref: "${{ env.LOCAL_BRANCH }}"
       - name: set local and remote latest commit as environment variables
         id: commits
         # https://lannonbr.com/blog/2020-04-16-gh-actions-job-outputs
         # https://docs.github.com/en/actions/using-jobs/defining-outputs-for-jobs
         run: |
-          echo "SETREMOTE=$(git ls-remote https://gitlab.com/Nulide/findmydeviceserver.git HEAD | awk '{ print $1 }')" >> $GITHUB_OUTPUT
-          echo "SETLOCAL=$(cat last_sync_with_original_repo_commit_id)" >> $GITHUB_OUTPUT
-  
+          echo "SETREMOTE=$(git ls-remote ${{ env.UPSTREAM_REPO }} ${{ env.UPSTREAM_BRANCH }} | awk '{ print $1 }')" >> $GITHUB_OUTPUT
+          echo "SETLOCAL=$(cat last_sync_with_original_repo_commit_id)" | tee -a $GITHUB_OUTPUT
+    
   repo_sync:
     needs: [get_commits]
     runs-on: ubuntu-latest
     # https://lannonbr.com/blog/2020-04-16-gh-actions-job-outputs
-    if: ${{ needs.get_commits.outputs.LOCAL != needs.get_commits.outputs.REMOTE || github.event_name == 'workflow_dispatch' }}
+    if: needs.get_commits.outputs.LOCAL != needs.get_commits.outputs.REMOTE || github.event_name == 'workflow_dispatch'
     steps:
       - name: repo-sync
         uses: wei/git-sync@v3
         with:
           source_repo: "git@gitlab.com:Nulide/findmydeviceserver.git"
-          source_branch: "master"
+          source_branch: "${{ env.UPSTREAM_BRANCH }}"
           destination_repo: "git@github.com:schklom/Mirror-workflows.git"
-          destination_branch: "FindMyDeviceServer"
+          destination_branch: "${{ env.LOCAL_BRANCH }}"
           source_ssh_private_key: ${{ secrets.GITLAB_SSH_KEY }}
           destination_ssh_private_key: ${{ secrets.GITSYNCACTION }}
         # uses: repo-sync/github-sync@v2
@@ -51,9 +56,9 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
         with:
-          ref: 'FindMyDeviceServer' # branch
+          ref: "${{ env.LOCAL_BRANCH }}"
       - name: get most recent commit id on original repo, for next comparison on sync
-        run: git ls-remote https://gitlab.com/Nulide/findmydeviceserver.git HEAD | awk '{ print $1 }' > last_sync_with_original_repo_commit_id
+        run: printf "%s" "${{ needs.get_commits.outputs.REMOTE }}" > last_sync_with_original_repo_commit_id
       - name: Commit and push the change
         uses: stefanzweifel/git-auto-commit-action@v7
         with:
@@ -67,8 +72,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
         with:
-          #repository: 'schklom/FindMyDeviceServer'
-          ref: 'FindMyDeviceServer' # branch
+          ref: "${{ env.LOCAL_BRANCH }}"
       # https://github.com/docker/setup-qemu-action#usage
       - name: Set up QEMU
         uses: docker/setup-qemu-action@v4.4.0
@@ -91,7 +95,7 @@ jobs:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
       # https://github.com/docker/build-push-action#multi-platform-image
-      - name: Build and push FindMyDeviceServer
+      - name: Build and push ${{ env.LOCAL_BRANCH }}
         uses: docker/build-push-action@v7
         with:
           context: ./

@@ -78,6 +78,9 @@ jobs:
           chmod +x $file
           ./$file
           rm $file
+
+          # Remove patch
+          rm -rf patch
       
       - name: Commit and push the change
         uses: stefanzweifel/git-auto-commit-action@v7

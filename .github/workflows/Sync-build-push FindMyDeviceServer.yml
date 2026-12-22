@@ -9,7 +9,7 @@ on:
 
 env:
   LOCAL_BRANCH: Home-Assistant-Dockerfile
-  UPSTREAM_REPO: https://gitlab.com/Nulide/findmydeviceserver.git
+  UPSTREAM_REPO: https://gitlab.com/fmd-foss/fmd-server.git
   UPSTREAM_BRANCH: refs/heads/master
 
 jobs:
@@ -41,7 +41,7 @@ jobs:
       - name: repo-sync
         uses: wei/git-sync@v3
         with:
-          source_repo: "git@gitlab.com:Nulide/findmydeviceserver.git"
+          source_repo: "git@gitlab.com:fmd-foss/fmd-server.git"
           source_branch: "${{ env.UPSTREAM_BRANCH }}"
           destination_repo: "git@github.com:schklom/Mirror-workflows.git"
           destination_branch: "${{ env.LOCAL_BRANCH }}"

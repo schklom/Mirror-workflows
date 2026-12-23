@@ -24,8 +24,8 @@ RUN cd web && \
     pnpm build && \
     cd ..
 
-RUN go build -o /tmp/fmd main.go
-RUN go build -o /tmp/fmd-server-ctl ./ctl
+RUN go build -tags sqlite3_flock -o /tmp/fmd main.go
+RUN go build -tags sqlite3_flock -o /tmp/fmd-server-ctl ./ctl
 
 
 FROM debian:13-slim

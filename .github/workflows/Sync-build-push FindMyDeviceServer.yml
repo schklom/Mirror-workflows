@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
 
 env:
-  LOCAL_BRANCH: Home-Assistant-Dockerfile
+  LOCAL_BRANCH: FindMyDeviceServer
   UPSTREAM_REPO: https://gitlab.com/fmd-foss/fmd-server.git
   UPSTREAM_BRANCH: master
 

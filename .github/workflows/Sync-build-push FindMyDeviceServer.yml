@@ -46,7 +46,8 @@ jobs:
           destination_repo: "git@github.com:schklom/Mirror-workflows.git"
           destination_branch: "${{ env.LOCAL_BRANCH }}"
           source_ssh_private_key: ${{ secrets.GITLAB_SSH_KEY }}
-          destination_ssh_private_key: ${{ secrets.GITSYNCACTION }}
+          # destination_ssh_private_key: ${{ secrets.GITSYNCACTION }}
+          destination_ssh_private_key: ${{ secrets.GITHUB_TOKEN }}
         # uses: repo-sync/github-sync@v2
         # with:
           # source_repo: "https://gitlab.com/Nulide/findmydeviceserver.git"

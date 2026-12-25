@@ -10,7 +10,7 @@ on:
 env:
   LOCAL_BRANCH: Home-Assistant-Dockerfile
   UPSTREAM_REPO: https://gitlab.com/fmd-foss/fmd-server.git
-  UPSTREAM_BRANCH: refs/heads/master
+  UPSTREAM_BRANCH: master
 
 jobs:
   get_commits:

@@ -51,8 +51,8 @@ for ARCH in "amd64" "arm" "arm64"; do
     # Reproducibility: Trim metadata.
     # https://xnacly.me/posts/2023/go-metadata/
     echo "Compiling Go for GOOS=$GOOS GOARCH=$GOARCH..."
-    go build -ldflags="-w -s -buildid=" -trimpath -o "fmd-server-$GOARCH"
-    go build -ldflags="-w -s -buildid=" -trimpath -o "fmd-server-ctl-$GOARCH" ./ctl
+    go build -ldflags="-w -s -buildid=" -trimpath -tags sqlite3_flock -o "fmd-server-$GOARCH"
+    go build -ldflags="-w -s -buildid=" -trimpath -tags sqlite3_flock -o "fmd-server-ctl-$GOARCH" ./ctl
 done
 
 # Reproducibility: Include go version in ZIP.

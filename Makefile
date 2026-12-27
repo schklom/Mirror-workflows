@@ -9,10 +9,10 @@ SWAGGER_UI_VERSION = 5.32.15
 # ----- Binaries -----
 
 server: web
-	go build -o $(BINARY)
+	go build -tags sqlite3_flock -o $(BINARY)
 
 server-ctl:
-	go -C ctl build -o $(CTL_BINARY)
+	go -C ctl build -tags sqlite3_flock -o $(CTL_BINARY)
 	mv ctl/$(CTL_BINARY) .
 
 web:

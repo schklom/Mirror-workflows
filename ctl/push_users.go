@@ -21,8 +21,6 @@ var pushUsersCmd = &cobra.Command{
 		"However, because the device now logged into the server again, the last_seen_time will be updated.",
 	Args: cobra.MinimumNArgs(1),
 	Run: func(cmd *cobra.Command, args []string) {
-		setupLogging()
-		conf.ReadConfigFile(&config, configPath)
 		runPush(args)
 	},
 }

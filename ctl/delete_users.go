@@ -22,8 +22,6 @@ var deleteUsersCmd = &cobra.Command{
 		"Additionally, run 'pushusers' to find accounts that are still active but don't have the regular connectivity check enabled.",
 	Args: cobra.MinimumNArgs(1),
 	Run: func(cmd *cobra.Command, args []string) {
-		setupLogging()
-		conf.ReadConfigFile(&config, configPath)
 		runDelete(args)
 	},
 }

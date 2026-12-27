@@ -64,15 +64,14 @@ func runQuery() {
 		os.Exit(1)
 	}
 
-	fmt.Printf("Found %d users (out of %d).\n", len(users), userCount)
+	log.Info().Msg(fmt.Sprintf("Found %d users (out of %d).", len(users), userCount))
 
 	// Limit the CLI output. TODO: limit the query output in SQL as well?
 	max := len(users)
 	if len(users) > limit {
-		fmt.Printf("Showing the first %d users only.\n", limit)
+		log.Info().Msg(fmt.Sprintf("Showing the first %d users only.", limit))
 		max = limit
 	}
-	println()
 
 	if raw {
 		printSpaceSeparatedList(max, users)
@@ -83,10 +82,10 @@ func runQuery() {
 
 func printSpaceSeparatedList(max int, users []user.FMDUser) {
 	for i := range max {
-		print(users[i].Username)
-		print(" ")
+		fmt.Print(users[i].Username)
+		fmt.Print(" ")
 	}
-	println()
+	fmt.Println()
 }
 
 func printTable(max int, users []user.FMDUser) {

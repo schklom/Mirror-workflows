@@ -20,11 +20,13 @@
   "pictures": {
     "title": "照片",
     "empty": "沒有可用照片",
-    "of": "/"
+    "of": "/",
+    "delete": "刪除照片",
+    "delete_success": "照片已刪除"
   },
   "webcrypto_warning": {
-    "title": "無法使用 WebCrypto API",
-    "message": "FMD Server 無法運作，因為 WebCrypto API 不可用。",
+    "title": "無法使用 Web Cryptography API",
+    "message": "FMD Server 無法運作，因為 Cryptography API 不可用。",
     "detail": "這通常是因為您透過不安全的 HTTP 存取本網站。請改用 HTTPS。若您是自行架設伺服器，請參考",
     "link_text": "安裝指南"
   }

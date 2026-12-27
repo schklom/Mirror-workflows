@@ -20,7 +20,9 @@
   "pictures": {
     "title": "Foto",
     "empty": "Nessuna foto disponibile",
-    "of": "di"
+    "of": "di",
+    "delete": "Elimina immagine",
+    "delete_success": "Immagine eliminata"
   },
   "webcrypto_warning": {
     "title": "Web Cryptography API non disponibile",

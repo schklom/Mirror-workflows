@@ -122,16 +122,13 @@ export const LoginForm = () => {
         <div className="dark:border-fmd-dark-border dark:bg-fmd-dark w-full max-w-md rounded-lg border border-gray-200 bg-white p-8 shadow-sm">
           <h1 className="text-fmd-green mb-6 text-center text-2xl font-bold">FMD Server</h1>
 
-          <p className="mb-2 text-center text-sm text-gray-700 dark:text-gray-300">
-            {t('subtitle')}
-          </p>
-          <p className="mb-8 text-center text-sm text-gray-700 dark:text-gray-300">
+          <p className="mb-2 text-center text-sm">{t('subtitle')}</p>
+          <p className="mb-8 text-center text-sm">
             {t('setup_instruction_1')}{' '}
             <a
               href="https://f-droid.org/packages/de.nulide.findmydevice/"
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-fmd-green text-gray-600 transition-colors duration-200 dark:text-gray-400"
             >
               {t('setup_instruction_2')}
             </a>{' '}
@@ -173,14 +170,9 @@ export const LoginForm = () => {
         </div>
       </div>
 
-      <footer className="pb-4 text-center text-sm text-gray-600 dark:text-gray-400">
+      <footer className="pb-4 text-center text-sm transition-colors text-gray-600 dark:text-gray-400">
         <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
-          <a
-            href="https://fmd-foss.org"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hover:text-fmd-green text-gray-600 transition-colors duration-200 dark:text-gray-400"
-          >
+          <a href="https://fmd-foss.org" target="_blank" rel="noopener noreferrer">
             {t('project_website')}
           </a>
           <span>·</span>
@@ -188,17 +180,11 @@ export const LoginForm = () => {
             href="https://gitlab.com/fmd-foss/fmd-server/"
             target="_blank"
             rel="noopener noreferrer"
-            className="hover:text-fmd-green text-gray-600 transition-colors duration-200 dark:text-gray-400"
           >
             {t('source_code')}
           </a>
           <span>·</span>
-          <Link
-            to="/privacy"
-            className="hover:text-fmd-green text-gray-600 transition-colors duration-200 dark:text-gray-400"
-          >
-            {t('privacy_notice')}
-          </Link>
+          <Link to="/privacy">{t('privacy_notice')}</Link>
         </div>
 
         <div className="mt-2 h-4">
@@ -207,7 +193,7 @@ export const LoginForm = () => {
               href="https://gitlab.com/fmd-foss/fmd-server/-/releases"
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-fmd-green font-mono text-xs text-gray-600 transition-colors duration-200 dark:text-gray-400"
+              className="font-mono text-xs"
             >
               v{version}
             </a>

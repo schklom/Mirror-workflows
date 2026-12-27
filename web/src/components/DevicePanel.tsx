@@ -3,7 +3,7 @@ import { ApiV2Service } from '@/lib/apiv2';
 import { useStore } from '@/lib/store';
 import { formatDateTime } from '@/utils/date';
 import { toast } from 'sonner';
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
   Navigation,
@@ -32,6 +32,7 @@ import { Button } from '@/components/ui/button';
 import { Spinner } from '@/components/ui/spinner';
 import { FactoryResetModal } from './modals/FactoryResetModal';
 import { LockMessageModal } from './modals/LockMessageModal';
+import { usePushUrl } from '@/hooks/usePushUrl';
 
 // Across this file and the UI, commands are ordered by perceived importance.
 // If you change the order in one place, make sure to keep it aligned everywhere!
@@ -80,14 +81,7 @@ interface ActionGroupData {
 }
 
 export const DevicePanel = ({ onLocateCommand, onViewPhotos }: DevicePanelProps) => {
-  const {
-    userData,
-    locations,
-    isLocationsLoading,
-    pushUrl,
-    isPushUrlLoading,
-    currentLocationIndex,
-  } = useStore();
+  const { userData, locations, isLocationsLoading, currentLocationIndex } = useStore();
 
   const { t: tCommands } = useTranslation('commands');
   const { t: tDashboard } = useTranslation('dashboard');
@@ -96,21 +90,7 @@ export const DevicePanel = ({ onLocateCommand, onViewPhotos }: DevicePanelProps)
   const [showFactoryResetConfirm, setShowFactoryResetConfirm] = useState(false);
   const [showLockMessageConfirm, setShowLockMessageConfirm] = useState(false);
 
-  useEffect(() => {
-    if (!userData) return;
-    const fetchPushUrl = async () => {
-      useStore.setState({ isPushUrlLoading: true });
-      try {
-        const url = await apiService().getPushUrl();
-        useStore.setState({ pushUrl: url });
-      } catch {
-        useStore.setState({ pushUrl: null });
-      } finally {
-        useStore.setState({ isPushUrlLoading: false });
-      }
-    };
-    void fetchPushUrl();
-  }, [userData]);
+  const { pushUrl, isPushUrlLoading } = usePushUrl();
 
   const executeCommand = async (command: string, baseCommand: string | null = null) => {
     if (!userData) return;

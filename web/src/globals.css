@@ -1,8 +1,10 @@
 @import 'tailwindcss';
 @import 'tw-animate-css';
 
+/* https://tailwindcss.com/docs/dark-mode#toggling-dark-mode-manually */
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* https://tailwindcss.com/docs/theme#theme-variable-namespaces */
 @theme {
   --color-fmd-green: #4cb050;
   --color-fmd-green-dark: #318f2f;
@@ -15,7 +17,7 @@
   --color-fmd-map-primary: #3388ff;
   --color-fmd-map-accent: #e5528c;
 
-  --font-family-sans: 'Gill Sans', 'Gill Sans MT', 'Calibri', 'Trebuchet MS', sans-serif;
+  --font-sans: 'Gill Sans', 'Gill Sans MT', 'Calibri', 'Trebuchet MS', sans-serif;
 }
 
 @layer base {
@@ -40,41 +42,29 @@
     @apply bg-fmd-dark text-white;
   }
 
-  /* https://stackoverflow.com/a/61982880/11076036 */
-  .marker-selected {
-    filter: hue-rotate(130deg);
-  }
-
-  @media (prefers-color-scheme: dark) {
-    body {
-      @apply bg-fmd-dark text-white;
-    }
-  }
-
   h1,
   h2,
   h3 {
-    @apply text-fmd-green;
+    @apply text-fmd-green font-bold;
+  }
+
+  p {
+    @apply text-gray-800;
+  }
+  .dark p {
+    @apply text-gray-300;
   }
 
   a {
-    @apply transition-colors text-gray-900 hover:text-fmd-green;
-  }
-
-  .dark a {
-    @apply text-white hover:text-fmd-green;
-  }
-
-  @media (prefers-color-scheme: dark) {
-    a {
-      @apply text-white hover:text-fmd-green;
-    }
+    @apply transition-colors hover:text-fmd-green;
   }
 
   p a {
     @apply underline;
   }
 }
+
+/* Start shadcn settings */
 
 @theme inline {
   --radius-sm: calc(var(--radius) - 4px);
@@ -144,6 +134,8 @@
   }
 }
 
+/* End shadcn settings */
+
 /* Need to manually include icon */
 /* https://github.com/brunob/leaflet.fullscreen/blob/master/dist/Control.FullScreen.css */
 :root {
@@ -156,4 +148,9 @@
 }
 .leaflet-fullscreen-icon.leaflet-fullscreen-on {
   background-image: var(--fullscreen-icon-exit);
+}
+
+/* https://stackoverflow.com/a/61982880/11076036 */
+.marker-selected {
+  filter: hue-rotate(130deg);
 }

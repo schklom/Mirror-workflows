@@ -8,6 +8,10 @@
 DatabaseDir: "" # /var/lib/fmd-server/db/
 WebDir: "" # /usr/share/fmd-server/web/
 
+# If hosting in a subdirectory, set this to "/fmd/" (or similar). It should have a trailing slash.
+# Your reverse proxy must still strip the prefix before forwarding!
+BasePath: "/"
+
 # Path to listening UNIX socket. If empty, no unix sockets will be used.
 UnixSocketPath: "" # /tmp/fmd.sock
 # Permissions to set on the socket after it is created. If < 0, no

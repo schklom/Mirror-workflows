@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"net/url"
 	"os"
+	"regexp"
 	"strings"
 
 	"github.com/rs/zerolog"
@@ -15,6 +16,8 @@ import (
 
 const CONF_DATABASE_DIR = "DatabaseDir"
 const CONF_WEB_DIR = "WebDir"
+
+const CONF_BASE_PATH = "BasePath"
 
 const CONF_UNIX_SOCKET_PATH = "UnixSocketPath"
 const CONF_UNIX_SOCKET_CHMOD = "UnixSocketChmod"
@@ -55,6 +58,8 @@ const MAX_SUPPORTED_MAX_PIC = 100
 func setDefaults(config *viper.Viper) {
 	config.SetDefault(CONF_DATABASE_DIR, "./db/")
 	config.SetDefault(CONF_WEB_DIR, "")
+
+	config.SetDefault(CONF_BASE_PATH, "/")
 
 	config.SetDefault(CONF_UNIX_SOCKET_PATH, "")
 	config.SetDefault(CONF_UNIX_SOCKET_CHMOD, 0600)
@@ -174,7 +179,16 @@ func mergeUserConfigFile(config *viper.Viper) {
 	config.MergeConfigMap(local.AllSettings())
 }
 
+/* ------- Validations ------- */
+
+var basePathRe = regexp.MustCompile(`^/[A-Za-z0-9._\-/]*$`)
+
 func ValidateConfigContent(config *viper.Viper) {
+	basePath := config.GetString(CONF_BASE_PATH)
+	if !basePathRe.MatchString(basePath) {
+		log.Warn().Msg(fmt.Sprintf("config: %s=%s looks invalid", CONF_BASE_PATH, basePath))
+	}
+
 	maxLoc := config.GetInt(CONF_MAX_SAVED_LOC)
 	if maxLoc >= MAX_SUPPORTED_MAX_LOC {
 		log.Warn().Msg(fmt.Sprintf("config: %s=%d is too large! recommended=%d, max_supported=%d", CONF_MAX_SAVED_LOC, maxLoc, DEF_MAX_LOC, MAX_SUPPORTED_MAX_LOC))

@@ -124,19 +124,13 @@ func buildServeMux(config *viper.Viper) http.Handler {
 
 	apiV2Mux := buildApiV2Mux(config)
 
-	// Uncomment this once the API v1 is no longer hosted at the root "/" (because we cannot have two "/" in muxFinal).
+	// Update this once the API v1 is no longer hosted at the root "/" (because we cannot have two "/" in muxFinal).
 	// Until then, as a side-effect, the static files are also served under /api/v1/.
-	// staticFilesMux := http.NewServeMux()
-	// staticFilesMux.Handle("/", http.FileServer(http.FS(frontend.WebDir())))
-	// Handling --web-dir parameter/config
-	if config.GetString(conf.CONF_WEB_DIR) == "" {
-		apiV1Mux.Handle("/", frontend.FileServerWithFallback(frontend.WebDir()))
-	} else {
-		apiV1Mux.Handle("/", http.FileServer(http.Dir(config.GetString(conf.CONF_WEB_DIR))))
-	}
+	spaHandler := frontend.SpaHandler(config.GetString(conf.CONF_WEB_DIR), config.GetString(conf.CONF_BASE_PATH))
+	apiV1Mux.Handle("/", spaHandler)
 
 	mux := http.NewServeMux()
-	// mux.Handle("/", staticFilesMux)
+	// mux.Handle("/", spaHandler)
 	mux.Handle("/", apiV1Mux) // deprecated
 	mux.Handle("/api/v1/", http.StripPrefix("/api/v1", apiV1Mux))
 	mux.Handle("/api/v2/", http.StripPrefix("/api/v2", apiV2Mux))

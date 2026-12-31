@@ -1,4 +1,5 @@
 import { BaseApiService, HTTP, Location, Item, ONE_WEEK_SECONDS, Picture, requestV2 } from './api';
+import { BASE_PATH } from './basePath';
 import { base64Encode } from './crypto';
 import {
   decryptDataV2,
@@ -10,7 +11,7 @@ import {
 import { CryptoKeysV2 } from './keystore';
 import { UserData, useStore } from './store';
 
-const API_BASE = 'api/v2';
+const API_BASE = `${BASE_PATH}/api/v2`;
 
 interface SaltResponse {
   salt64: string;

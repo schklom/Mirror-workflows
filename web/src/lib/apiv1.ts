@@ -7,6 +7,7 @@ import {
   ONE_WEEK_SECONDS,
   requestObject,
 } from './api';
+import { BASE_PATH } from './basePath';
 import { CRYPTO_PROTO_V1, decryptData, sign, unwrapPrivateKey } from './crypto';
 import { CryptoKeysV1 } from './keystore';
 import { UserData, logout, useStore } from './store';
@@ -20,7 +21,7 @@ interface TileServerUrlResponse {
   TileServerUrl: string;
 }
 
-const API_BASE = 'api/v1';
+const API_BASE = `${BASE_PATH}/api/v1`;
 
 export const ENDPOINTS = {
   SALT: `${API_BASE}/salt`,

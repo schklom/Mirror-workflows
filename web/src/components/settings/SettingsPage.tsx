@@ -1,5 +1,5 @@
 import { Info, LucideIcon, Palette, User, X } from 'lucide-react';
-import { Link, Navigate, Outlet, useLocation } from 'react-router-dom';
+import { Link, Navigate, Outlet, useHref, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { ReactNode } from 'react';
 
@@ -74,6 +74,7 @@ const FmdSidebarItem = ({ section }: { section: SettingsSection }) => {
 const FmdSidebar = () => {
   const { t } = useTranslation('common');
   const { isMobile } = useSidebar();
+  const iconUrl = useHref('/icon.svg');
 
   return (
     <Sidebar>
@@ -82,7 +83,7 @@ const FmdSidebar = () => {
           {isMobile && <SidebarTrigger />}
 
           <Link to="/" className="ms-2 flex gap-4">
-            <img src="../../icon.svg" alt="FMD logo" width="24" height="24" />
+            <img src={iconUrl} alt="FMD" width="24" height="24" />
             <h1 className="text-lg font-bold text-gray-900 dark:text-white">{t('settings')}</h1>
           </Link>
         </SidebarHeader>

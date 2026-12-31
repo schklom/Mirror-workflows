@@ -1,4 +1,4 @@
-import { Settings, ChevronDown, LogOut, Info } from 'lucide-react';
+import { Settings, ChevronDown, LogOut } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/button';
 import {
@@ -11,12 +11,7 @@ import { apiService } from '@/lib/apiService';
 import { useStore } from '@/lib/store';
 import { Link } from 'react-router-dom';
 
-interface HeaderProps {
-  onSettingsClick: () => void;
-  onAccountInfoClick: () => void;
-}
-
-export const Header = ({ onSettingsClick, onAccountInfoClick }: HeaderProps) => {
+export const Header = () => {
   const { userData, logout } = useStore();
   const { t } = useTranslation('common');
 
@@ -30,13 +25,15 @@ export const Header = ({ onSettingsClick, onAccountInfoClick }: HeaderProps) => 
       {userData && (
         <div className="flex items-center gap-2">
           <Button
+            asChild
             variant="ghost"
             size="icon-lg"
-            onClick={onSettingsClick}
             title={t('settings')}
             className="rounded-lg"
           >
-            <Settings className="h-5 w-5" />
+            <Link to="/settings">
+              <Settings className="h-5 w-5" />
+            </Link>
           </Button>
 
           <DropdownMenu>
@@ -47,11 +44,6 @@ export const Header = ({ onSettingsClick, onAccountInfoClick }: HeaderProps) => 
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="z-1000 w-40 bg-white dark:bg-gray-800">
-              <DropdownMenuItem onClick={() => void onAccountInfoClick()}>
-                <Info className="mr-2 h-4 w-4" />
-                {t('account_info')}
-              </DropdownMenuItem>
-
               <DropdownMenuItem
                 className="min-h-10"
                 onClick={() => {

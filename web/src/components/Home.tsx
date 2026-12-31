@@ -1,15 +1,15 @@
 import { useState, useEffect } from 'react';
+import { toast } from 'sonner';
+
 import { LoginForm } from '@/components/LoginForm';
 import { DevicePanel } from '@/components/DevicePanel';
 import { LocationMap } from '@/components/LocationMap';
 import { PhotosModal } from '@/components/modals/PhotosModal';
-import { AccountInfoModal } from '@/components/modals/AccountInfoModal';
-import { SettingsModal } from '@/components/modals/SettingsModal';
 import { Header } from '@/components/Header';
 import { Spinner } from '@/components/ui/spinner';
+
 import { apiService } from '@/lib/apiService';
 import { useStore } from '@/lib/store';
-import { toast } from 'sonner';
 
 const second = 1000;
 const minute = 60 * 1000;
@@ -18,8 +18,6 @@ const Home = () => {
   const { isLoggedIn, userData, wasAuthRestoreTried, locations } = useStore();
 
   const [photosOpen, setPhotosOpen] = useState(false);
-  const [settingsOpen, setSettingsOpen] = useState(false);
-  const [accountInfoOpen, setAccountInfoOpen] = useState(false);
   const [lastLocateTime, setLastLocateTime] = useState<number | null>(null);
   const [lastLocationsFetchedTime, setLastLocationsFetchedTime] = useState<number | null>(null);
 
@@ -128,10 +126,7 @@ const Home = () => {
 
   return (
     <>
-      <Header
-        onSettingsClick={() => setSettingsOpen(true)}
-        onAccountInfoClick={() => setAccountInfoOpen(true)}
-      />
+      <Header />
 
       <div className="dark:bg-fmd-dark-lighter flex h-[calc(100vh-3.1rem)] flex-col bg-gray-50 text-gray-900 dark:text-white">
         <div className="flex flex-1 flex-col gap-4 overflow-y-auto p-4 lg:flex-row lg:overflow-hidden">
@@ -151,10 +146,6 @@ const Home = () => {
       </div>
 
       <PhotosModal isOpen={photosOpen} onClose={() => setPhotosOpen(false)} />
-
-      <AccountInfoModal isOpen={accountInfoOpen} onClose={() => setAccountInfoOpen(false)} />
-
-      <SettingsModal isOpen={settingsOpen} onClose={() => setSettingsOpen(false)} />
     </>
   );
 };

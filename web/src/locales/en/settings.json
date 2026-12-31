@@ -1,6 +1,7 @@
 {
   "general": "General",
   "about": "About",
+  "appearance": "Appearance",
   "theme": "Theme",
   "theme_dark": "Dark",
   "theme_light": "Light",
@@ -9,6 +10,8 @@
   "units_metric": "Metric",
   "units_imperial": "Imperial",
   "account": "Account & Data",
+  "data_management_title": "Data management",
+  "data_management_description": "Export your data to back it up elsewhere or to process it further. Delete data you don't need anymore.",
   "export_data": "Export data",
   "export_data_loading_message": "Downloading data. This can take some time, especially if you have many pictures.",
   "delete_locations": {
@@ -29,5 +32,9 @@
   "language": {
     "title": "Language"
   },
-  "about_text": "A server to communicate with the FMD Android app, to locate and control your devices."
+  "about_text": "A server to communicate with the FMD Android app, to locate and control your devices.",
+  "about_text_android": "The Android app receives the commands and executes them on your device.",
+  "donate_title": "Donate",
+  "donate_description": "Donate to the FMD project to support development and maintenance.",
+  "links": "Links"
 }

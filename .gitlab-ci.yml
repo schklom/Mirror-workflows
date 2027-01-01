@@ -149,8 +149,8 @@ compile:
       artifacts: true
   script:
     - *go-setup
-    - go build -o fmd-server
-    - go build -o fmd-server-ctl ./ctl
+    - go build -tags sqlite3_flock -o fmd-server
+    - go build -tags sqlite3_flock -o fmd-server-ctl ./ctl
   artifacts:
     paths:
       - fmd-server
